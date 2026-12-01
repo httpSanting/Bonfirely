@@ -1,53 +1,10 @@
-const ORIGIN = "https://github.com/httpSanting/Bonfirely/releases/download";
-const nodes={light:document.querySelector("#status-light"),label:document.querySelector("#status-label"),detail:document.querySelector("#status-detail"),version:document.querySelector("#release-version"),android:document.querySelector("#android-version"),refresh:document.querySelector("#refresh-status")};
-function updateDownloads(windows,android){
- const urls={};
- if(/^\d+\.\d+\.\d+$/.test(windows||"")){
-  urls.installer=ORIGIN+"/v"+windows+"/Bonfirely-Setup-"+windows+".exe";
-  urls.checksums=ORIGIN+"/v"+windows+"/Bonfirely-"+windows+"-SHA256SUMS.txt";
-  nodes.version.textContent="Windows "+windows;
- }
- if(/^\d+\.\d+\.\d+-alpha(?:\.\d+)?$/.test(android||"")){
-  urls.android=ORIGIN+"/android-v"+android+"/Bonfirely-Mobile-"+android+".apk";
-  urls["android-checksums"]=ORIGIN+"/android-v"+android+"/Bonfirely-Mobile-"+android+"-SHA256SUMS.txt";
-  urls["android-notes"]="https://github.com/httpSanting/Bonfirely/releases/tag/android-v"+android;
-  nodes.android.textContent="Android "+android;
- }
- document.querySelectorAll("[data-download]").forEach(link=>{const url=urls[link.dataset.download];if(url)link.href=url;});
-}
-let checking = false;
-async function refreshStatus(){
- if(checking)return; checking=true;
- nodes.light.className="status-light checking";nodes.label.textContent="Verificando a conexão…";nodes.detail.textContent="Só um instante";nodes.refresh.disabled=true;
- try{
-  const response=await fetch("/api/status",{signal:AbortSignal.timeout(7500)});
-  if(!response.ok)throw Error("Unavailable");
-  const status=await response.json();
-  nodes.light.className=status.online?"status-light online":"status-light offline";
-  nodes.label.textContent=status.online?"Conexão disponível":"Conexão indisponível no momento";
-  const checked=Date.parse(status.checkedAt);
-  nodes.detail.textContent=Number.isFinite(checked)?"Verificação às "+new Date(checked).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" · downloads disponíveis.":"Windows e Android continuam disponíveis para baixar.";
-  updateDownloads(status.version,status.androidVersion);
- }catch{
-  nodes.light.className="status-light offline";nodes.label.textContent="Não foi possível confirmar a conexão";
-  nodes.detail.textContent="Os downloads oficiais continuam disponíveis. Tente verificar novamente.";
- }finally{checking=false;nodes.refresh.disabled=false;}
-}
-nodes.refresh.addEventListener("click",refreshStatus);
-document.querySelector("#year").textContent=new Date().getFullYear();
-refreshStatus();
-function localMessage(text){
- const message=document.createElement("article"),avatar=document.createElement("span"),body=document.createElement("div"),heading=document.createElement("p"),name=document.createElement("b"),content=document.createElement("p");
- avatar.className="avatar ava-you";avatar.textContent="V";name.textContent="Você";heading.append(name);content.textContent=text;body.append(heading,content);message.append(avatar,body);
- const history=document.querySelector("#demo-chat");history.append(message);while(history.children.length>80)history.firstElementChild.remove();history.scrollTop=history.scrollHeight;
-}
-document.querySelector("#demo-form").addEventListener("submit",event=>{
- event.preventDefault();const input=document.querySelector("#demo-message"),text=input.value.trim();if(!text)return;
- localMessage(text);input.value="";input.focus();
-});
-document.querySelector("#demo-call").addEventListener("click",event=>{
- const button=event.currentTarget,active=button.getAttribute("aria-pressed")!=="true";
- button.setAttribute("aria-pressed",String(active));button.textContent=active?"Sair":"Entrar";
- document.querySelector("#demo-call-state").textContent=active?"Você entrou na simulação":"Chamada simulada";
- localMessage(active?"Entrei na chamada demonstrativa. Nenhum áudio ou vídeo foi iniciado.":"Saí da chamada demonstrativa.");
-});
+'use strict';
+const repo='https://api.github.com/repos/httpSanting/Bonfirely',fallback={windows:'0.9.77',android:'0.5.1-alpha'};
+const validWindows=v=>/^0\.9\.\d+$/.test(v||'');const validAndroid=v=>/^0\.\d+\.\d+-alpha(?:\.\d+)?$/.test(v||'');
+function applyDownloads(windows,android){const links={};if(validWindows(windows)){const prefix=`https://github.com/httpSanting/Bonfirely/releases/download/v${windows}/`;links.windows=prefix+`Bonfirely-Setup-${windows}.exe`;links['windows-checksums']=prefix+`Bonfirely-${windows}-SHA256SUMS.txt`;links['windows-notes']=`https://github.com/httpSanting/Bonfirely/releases/tag/v${windows}`;document.querySelector('#windows-version').textContent=`Windows ${windows}`;document.querySelector('#windows-release').textContent=windows;}
+if(validAndroid(android)){const prefix=`https://github.com/httpSanting/Bonfirely/releases/download/android-next-v${android}/`;links.android=prefix+`Bonfirely-Mobile-${android}.apk`;links['android-checksums']=prefix+`Bonfirely-Mobile-${android}-SHA256SUMS.txt`;links['android-notes']=`https://github.com/httpSanting/Bonfirely/releases/tag/android-next-v${android}`;document.querySelector('#android-version').textContent=`Android ${android.replace('-alpha',' Alpha')}`;document.querySelector('#android-release').textContent=android.replace('-alpha',' Alpha');}document.querySelectorAll('[data-download]').forEach(a=>{if(links[a.dataset.download])a.href=links[a.dataset.download];});}
+function newer(a,b){return a.localeCompare(b,undefined,{numeric:true})>0;}
+async function discover(){const button=document.querySelector('#refresh-releases'),label=document.querySelector('#release-status');button.disabled=true;try{const r=await fetch(repo+'/releases?per_page=100',{signal:AbortSignal.timeout(10000),headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw Error('Consulta indisponível');const rows=await r.json();const stable=rows.filter(x=>!x.draft&&!x.prerelease&&/^v0\.9\.\d+$/.test(x.tag_name)&&x.assets?.some(a=>a.name===`Bonfirely-Setup-${x.tag_name.slice(1)}.exe`)).sort((a,b)=>newer(a.tag_name,b.tag_name))[0];const mobile=rows.filter(x=>!x.draft&&/^android-next-v\d+\.\d+\.\d+-alpha/.test(x.tag_name)&&x.assets?.some(a=>a.name===`Bonfirely-Mobile-${x.tag_name.slice('android-next-v'.length)}.apk`)).sort((a,b)=>newer(a.tag_name,b.tag_name))[0];applyDownloads(stable?.tag_name.slice(1)||fallback.windows,mobile?.tag_name.slice('android-next-v'.length)||fallback.android);label.textContent='Downloads oficiais atualizados pelo GitHub.';}catch{label.textContent='Sem resposta do GitHub agora. Os links oficiais continuam disponíveis.';}finally{button.disabled=false;}}
+const theme=document.querySelector('#theme');try{const saved=localStorage.getItem('bonfirely-site-theme');document.documentElement.dataset.theme=['light','dark'].includes(saved)?saved:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}catch{}theme.addEventListener('click',()=>{const mode=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=mode;try{localStorage.setItem('bonfirely-site-theme',mode);}catch{}theme.setAttribute('aria-label',document.documentElement.dataset.theme==='dark'?'Ativar tema claro':'Ativar tema escuro');});
+document.querySelector('#demo-form').addEventListener('submit',event=>{event.preventDefault();const input=document.querySelector('#demo-message'),value=input.value.trim();if(!value)return;const article=document.createElement('article'),avatar=document.createElement('span'),content=document.createElement('div'),heading=document.createElement('b'),text=document.createElement('p');avatar.className='avatar sage';avatar.textContent='V';heading.textContent='Você';text.textContent=value;content.append(heading,text);article.append(avatar,content);const history=document.querySelector('#demo-chat');history.querySelector('.day')?.remove();history.append(article);while(history.children.length>40)history.firstElementChild.remove();input.value='';history.scrollTop=history.scrollHeight;input.focus();});
+discover();document.querySelector('#refresh-releases').addEventListener('click',discover);

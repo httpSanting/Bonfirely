@@ -1,94 +1,28 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
- <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
- <meta name="theme-color" content="#10151c">
- <meta name="description" content="Bonfirely Alpha para Windows e Android. Conversas, comunidades e seu celular junto da chamada do PC. Downloads oficiais pelo GitHub.">
- <meta property="og:title" content="Bonfirely — Perto, em qualquer conversa">
- <meta property="og:description" content="Conheça as versões Alpha para Windows e Android, o que já funciona e como usar os dois juntos.">
- <meta property="og:type" content="website"><meta property="og:url" content="https://bonfirely.vercel.app/">
- <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
- <title>Bonfirely — Windows e Android Alpha</title>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#1b1c23"><meta name="color-scheme" content="dark light">
+ <meta name="description" content="Bonfirely: um lugar para conversar, encontrar sua turma e compartilhar o momento. Baixe as versões oficiais para Windows e Android.">
+ <meta property="og:title" content="Bonfirely · Um lugar para a sua turma"><meta property="og:description" content="Conversas, comunidades e momentos compartilhados. Windows e Android, na mesma conta."><meta property="og:type" content="website"><meta property="og:image" content="https://bonfirely.vercel.app/social-preview.png">
+ <link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="icon" href="./favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="stylesheet" href="./styles.css">
+ <title>Bonfirely · Sua turma, por perto</title>
 </head>
 <body>
- <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
- <header class="site-header">
-  <a class="brand" href="#inicio" aria-label="Bonfirely, início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c1 5 5 6 5 11a6 6 0 0 1-12 0c0-3 2-5 4-7 0 3 1 4 2 4 2-2 2-5 1-8Z"/></svg>Bonfirely</a>
-  <nav aria-label="Seções"><a href="#juntos">PC + celular</a><a href="#disponibilidade">Recursos</a><a href="#baixar">Baixar</a></nav>
-  <a class="header-download" href="#baixar">Escolher versão</a>
- </header>
+ <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+ <header class="top"><a class="brand" href="#inicio" aria-label="Bonfirely, início"><img src="./icon.svg" width="32" height="32" alt="">Bonfirely</a><nav aria-label="Navegação principal"><a href="#encontro">O seu espaço</a><a href="#baixar">Downloads</a><a href="https://github.com/httpSanting/Bonfirely/releases" target="_blank" rel="noreferrer">Novidades</a></nav><button class="theme" id="theme" type="button" aria-label="Alternar tema" title="Alternar tema">◐</button><a class="nav-download" href="#baixar">Baixar Bonfirely</a></header>
  <main id="conteudo">
   <section class="hero" id="inicio">
-   <div class="hero-copy">
-    <h1>Sua turma.<br><em>Mais perto.</em></h1>
-    <p class="hero-lead">Do computador ao celular, um lugar para conversar, encontrar suas comunidades e compartilhar o momento.</p>
-    <div class="hero-actions">
-     <a class="button primary" data-download="installer" href="https://github.com/httpSanting/Bonfirely/releases/download/v0.9.46/Bonfirely-Setup-0.9.46.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 21h8m-4-5v5"/></svg>Windows Alpha</a>
-     <a class="button secondary" data-download="android" href="https://github.com/httpSanting/Bonfirely/releases/download/android-v0.4.0-alpha/Bonfirely-Mobile-0.4.0-alpha.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2"/></svg>Android Alpha · APK</a>
-    </div>
-    <p class="release-note"><span id="release-version">Windows 0.9.46</span> · <span id="android-version">Android 0.4.0-alpha</span></p>
-    <div class="alpha-notice"><b>Os dois estão em Alpha.</b><p>Já dá para começar, mas ainda estamos construindo. O Android está ganhando as funções do computador aos poucos. <a href="#disponibilidade">Veja o que já está disponível.</a></p></div>
-   </div>
-   <div class="product-stage">
-    <div class="preview-heading"><h2>Experimente uma conversa</h2><span>Prévia local</span></div>
-    <div class="app-window">
-     <div class="titlebar"><b>Bonfirely</b><span class="alpha-tag">Alpha</span><span>Conversa demonstrativa</span></div>
-     <div class="app-shell">
-      <aside class="rail" aria-hidden="true"><span class="rail-home">B</span><span class="server active">CA</span><span class="server">RP</span></aside>
-      <aside class="sidebar"><div class="server-heading">Cafeteria</div><small>CANAIS DE TEXTO</small><div class="channel active"># conversar</div><div class="channel"># mesa-principal</div><small>CANAIS DE VOZ</small><div class="voice">Cafézinho</div><div class="voice-user"><span class="avatar ava-clara">C</span>Clara</div><div class="voice-user"><span class="avatar ava-mina">M</span>Mina</div><div class="account"><span class="avatar ava-you">V</span><div><b>Você</b><small>Na demonstração</small></div></div></aside>
-      <section class="conversation" aria-label="Conversa demonstrativa">
-       <header><b># conversar</b><small>Para testar sem criar uma conta.</small></header>
-       <div class="messages" id="demo-chat" role="log" aria-label="Prévia local de conversa" aria-live="polite">
-        <article><span class="avatar ava-clara">C</span><div><p><b>Clara</b><time>20:14</time></p><p>Entrei na sala. Vamos conversar?</p></div></article>
-        <article><span class="avatar ava-mina">M</span><div><p><b>Mina</b><time>20:15</time></p><p>Já estou aqui. Você vem?</p><div class="call-card"><div><b>Cafézinho</b><small id="demo-call-state">Chamada simulada</small></div><button type="button" id="demo-call" aria-pressed="false">Entrar</button></div></div></article>
-       </div>
-       <form class="composer" id="demo-form"><label class="sr-only" for="demo-message">Mensagem na prévia local</label><input id="demo-message" maxlength="500" placeholder="Escreva um oi…" autocomplete="off"><button type="submit" aria-label="Enviar mensagem na prévia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 9-18 9 4-9-4-9Zm4 9h14"/></svg></button></form>
-      </section>
-     </div>
-    </div>
-    <p class="preview-note">Só acontece nesta página. Nada é enviado ou salvo; recarregar limpa a conversa. A chamada é uma simulação, sem câmera ou microfone.</p>
-   </div>
+   <div class="hero-copy"><span class="edition">Feito para estar junto</span><h1>Um lugar<br>para a sua turma.</h1><p>Converse no seu ritmo, encontre suas comunidades e compartilhe o que está acontecendo. No computador ou no celular, com a mesma conta.</p><div class="actions"><a class="button primary" data-download="windows" href="https://github.com/httpSanting/Bonfirely/releases/download/v0.9.77/Bonfirely-Setup-0.9.77.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 21h8m-4-5v5"/></svg>Baixar para Windows</a><a class="button secondary" data-download="android" href="https://github.com/httpSanting/Bonfirely/releases/download/android-next-v0.5.1-alpha/Bonfirely-Mobile-0.5.1-alpha.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg>Android · APK</a></div><p class="versions"><span id="windows-version">Windows 0.9.77</span><span aria-hidden="true">/</span><span id="android-version">Android 0.5.1 Alpha</span></p><a class="quiet-link" href="#encontro">Veja como é por dentro <span aria-hidden="true">↓</span></a></div>
+   <div class="preview" aria-label="Prévia interativa da interface"><div class="window-bar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>Bonfirely</span><small>Prévia interativa</small></div><div class="workspace"><aside class="servers" aria-hidden="true"><img src="./icon.svg" alt=""/><b>T</b><b>M</b><b>+</b></aside><aside class="channels" aria-hidden="true"><h3>Sua turma</h3><span class="selected"># conversa</span><span># boas-vindas</span><span>♬ música</span><div class="channel-voice">◉ Cafézinho<small id="demo-call-state">Sem chamada ativa</small></div><div class="profile-mini"><span>V</span><div>Você<small>Por perto</small></div></div></aside><div class="chat"><header><span>#</span><div><b>conversa</b><small>Um espaço para todo mundo</small></div><span class="members"><i></i> Sua turma</span></header><div class="messages" id="demo-chat" aria-live="polite" aria-relevant="additions"><div class="day">Hoje</div><article><span class="avatar coral">T</span><div><b>Sua turma <time>agora</time></b><p>Hoje tem partida ou só conversa?</p></div></article><article><span class="avatar sage">V</span><div><b>Você <time>agora</time></b><p>A gente decide por aqui. 🎮</p><div class="session"><span class="session-icon">♬</span><div><b>Ouvir juntos</b><small>Fila compartilhada, volume individual</small></div><span class="session-label">Na mesma chamada</span></div></div></article></div><form class="composer" id="demo-form"><label class="sr-only" for="demo-message">Mensagem na prévia</label><input id="demo-message" maxlength="500" placeholder="Converse um pouco por aqui…" autocomplete="off"><button type="submit" aria-label="Enviar mensagem na prévia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8-3-8Zm3 8h14"/></svg></button></form></div></div><p class="preview-note">Esta é uma demonstração local. As mensagens desaparecem ao recarregar; câmera e microfone ficam desligados.</p></div>
   </section>
-  <section class="together" id="juntos" aria-labelledby="together-title">
-   <div><h2 id="together-title">Um espaço.<br>Duas formas de estar junto.</h2><p>Entre com a mesma conta para encontrar suas conversas e comunidades no PC e no Android. Sem criar outro perfil para o celular.</p></div>
-   <div class="together-steps">
-    <article><h3>Continue a conversa</h3><p>A Alpha Android já permite ler e enviar texto em mensagens diretas e canais. As mensagens ficam na mesma conversa que você abre no computador.</p></article>
-    <article><h3>Leve seu celular para a chamada</h3><p>No computador, entre na chamada e abra <b>Celular</b>. No Android, escolha <b>Celular + PC</b>, cole o convite e autorize câmera, microfone ou ambos.</p><p class="detail">Nesta Alpha, os aparelhos precisam estar na mesma rede. Você copia a resposta de volta ao PC. Esse modo não exige root nem depuração.</p></article>
-    <article><h3>Você decide quando conectar</h3><p>Entrar na conta não liga a câmera. A conexão com o PC é uma escolha separada, com permissões explícitas e opção de encerrar.</p></article>
-   </div>
-  </section>
-  <section class="availability" id="disponibilidade" aria-labelledby="availability-title">
-   <h2 id="availability-title">O que já está em cada Alpha</h2>
-   <p>O destino é uma experiência completa nos dois. Hoje, as versões ainda têm alcances diferentes.</p>
-   <p class="detail">Em uma tela pequena, deslize a comparação para ver as duas versões.</p>
-   <div class="table-wrap" tabindex="0" role="region" aria-label="Comparação das versões">
-    <table><caption class="sr-only">Disponibilidade nesta atualização</caption><thead><tr><th scope="col">Para fazer</th><th scope="col">Windows</th><th scope="col">Android</th></tr></thead><tbody>
-     <tr><th scope="row">Entrar com sua conta</th><td>Disponível</td><td>Disponível</td></tr>
-     <tr><th scope="row">Conversas e canais de texto</th><td>Disponível</td><td>Disponível</td></tr>
-     <tr><th scope="row">Ver comunidades e seu perfil</th><td>Disponível</td><td>Disponível</td></tr>
-     <tr><th scope="row">Usar o celular como câmera ou microfone do PC</th><td>Recebe o celular</td><td>Conecta por convite</td></tr>
-     <tr><th scope="row">Chamadas e câmera</th><td>Disponível</td><td>Experimental</td></tr>
-     <tr><th scope="row">Enviar e abrir mídias</th><td>Disponível</td><td>Disponível</td></tr>
-     <tr><th scope="row">Conversa Reservada</th><td>Disponível</td><td>Primeira versão</td></tr>
-     <tr><th scope="row">Bonfire (RPG)</th><td>Janela própria</td><td>Campanhas, notas e dados</td></tr>
-     <tr><th scope="row">Transmitir/controlar a tela, YouTube Together e ferramentas avançadas</th><td>Disponível</td><td>Em desenvolvimento</td></tr>
-    </tbody></table>
-   </div>
-   <p class="detail">Alpha não significa que tudo foi testado em todos os aparelhos. Se algo falhar, mantenha seu rascunho e tente novamente. Novas funções e correções chegam nas atualizações.</p>
-  </section>
-  <section class="downloads" id="baixar" aria-labelledby="download-title">
-   <h2 id="download-title">Escolha onde acender a conversa.</h2>
-   <p>Downloads oficiais no GitHub. Windows e Android são atualizados separadamente para você receber o arquivo certo.</p>
-   <article class="platform-download"><div><h3>Bonfirely para Windows <span class="alpha-tag">Alpha</span></h3><p>Windows 10/11 · Instalador online · Internet necessária</p><p class="detail">O instalador baixa e prepara o programa. Você também pode usá-lo se a versão instalada não abrir. Ainda não possui assinatura comercial Windows.</p></div><div class="download-actions"><a class="button primary" data-download="installer" href="https://github.com/httpSanting/Bonfirely/releases/download/v0.9.46/Bonfirely-Setup-0.9.46.exe">Baixar Windows Alpha</a><a class="text-link" data-download="checksums" href="https://github.com/httpSanting/Bonfirely/releases/download/v0.9.46/Bonfirely-0.9.46-SHA256SUMS.txt">Informações do download</a></div></article>
-   <article class="platform-download"><div><h3>Bonfirely para Android <span class="alpha-tag">Alpha</span></h3><p>Android 8 ou mais recente · APK assinado · Instalação pelo Android</p><p class="detail">Baixe e abra o APK. Se o Android pedir, permita a instalação por esse navegador apenas para instalar. Câmera e microfone continuam dependendo da sua autorização.</p></div><div class="download-actions"><a class="button primary" data-download="android" href="https://github.com/httpSanting/Bonfirely/releases/download/android-v0.4.0-alpha/Bonfirely-Mobile-0.4.0-alpha.apk">Baixar Android Alpha</a><a class="text-link" data-download="android-notes" href="https://github.com/httpSanting/Bonfirely/releases/tag/android-v0.4.0-alpha">Funções e notas da Alpha</a><a class="text-link" data-download="android-checksums" href="https://github.com/httpSanting/Bonfirely/releases/download/android-v0.4.0-alpha/Bonfirely-Mobile-0.4.0-alpha-SHA256SUMS.txt">Informações do APK</a></div></article>
-   <p class="detail">Instalou a antiga prévia Android 0.1.0? Ela usava uma assinatura de teste. Preserve o que precisar e remova apenas essa prévia antes de instalar a nova Alpha. Futuras Alphas usarão a nova identidade de assinatura.</p>
-  </section>
-  <section class="service-strip" id="servico" aria-labelledby="service-title">
-   <div><h2 id="service-title">Como está a conexão?</h2><p class="detail">O estado da conversa não interfere no acesso aos downloads.</p></div>
-   <div class="service-status" role="status" aria-live="polite"><span class="status-light checking" id="status-light"></span><div><b id="status-label">Verificando a conexão…</b><small id="status-detail">Só um instante</small></div></div>
-   <button class="icon-button" id="refresh-status" type="button" aria-label="Verificar a conexão novamente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
-  </section>
- </main>
- <footer><a class="brand" href="#inicio">Bonfirely</a><p>Uma sala social feita para as suas pessoas.</p><p>© <span id="year"></span> Bonfirely · Windows e Android Alpha</p></footer>
- <script src="/app.js" defer></script>
+  <section class="intro" id="encontro"><h2>O plano é simples:<br>mais conversa, menos distância.</h2><p>Um espaço de encontro para a comunidade. Organizado para acompanhar uma conversa rápida, uma noite de jogo ou aquela música que ninguém quer ouvir sozinho.</p></section>
+  <section class="features" aria-label="Recursos do Bonfirely"><article class="feature main-feature"><div class="feature-graphic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 14h40v30H24l-12 10zM22 25h20M22 33h14M22 41h9"/><path d="M24 44v10"/></svg></div><div><h3>A conversa continua.</h3><p>Mensagens diretas, comunidades e arquivos no mesmo lugar. Abra no PC ou no Android e encontre suas conversas.</p></div></article><article class="feature"><div class="feature-graphic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 34v-5a15 15 0 0 1 30 0v5M12 30h8v18h-8zM44 30h8v18h-8zM27 49h10"/></svg></div><h3>Esteja na chamada.</h3><p>Voz, câmera e compartilhamento de tela. Escolha a qualidade e use os controles que fazem sentido para você.</p></article><article class="feature"><div class="feature-graphic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M26 40V14l25 26-25 6zM25 40l-15 4 5-15M18 13l-4 6M11 10l-4 6"/></svg></div><h3>Compartilhe o momento.</h3><p>Assista e ouça junto pela chamada, com fila e controles compartilhados. O volume é uma escolha só sua.</p></article></section>
+  <section class="downloads" id="baixar"><div class="download-heading"><div><span class="edition">Downloads oficiais</span><h2>Escolha seu lugar.</h2></div><p>Versões em desenvolvimento, publicadas no GitHub.<br>Use a mesma conta no Windows e no Android.</p></div><div class="platforms">
+   <article class="platform"><div class="platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4 11 3v8H2zM13 3l9-1v9h-9zM2 13h9v8l-9-1zM13 13h9v9l-9-1z"/></svg></div><div class="platform-top"><h3>Windows</h3><span id="windows-release">0.9.77</span></div><p>Seu espaço completo no computador.</p><ul><li>Windows 10 ou 11 · 64 bits</li><li>Instalador online com atualização integrada</li><li>Internet necessária para instalar</li></ul><a class="button primary" data-download="windows" href="https://github.com/httpSanting/Bonfirely/releases/download/v0.9.77/Bonfirely-Setup-0.9.77.exe">Baixar para Windows</a><div class="download-meta"><a data-download="windows-notes" href="https://github.com/httpSanting/Bonfirely/releases/tag/v0.9.77">Notas da versão</a><a data-download="windows-checksums" href="https://github.com/httpSanting/Bonfirely/releases/download/v0.9.77/Bonfirely-0.9.77-SHA256SUMS.txt">Conferir integridade</a></div></article>
+   <article class="platform"><div class="platform-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></div><div class="platform-top"><h3>Android</h3><span id="android-release">0.5.1 Alpha</span></div><p>Sua turma também cabe no bolso.</p><ul><li>Android 8 ou superior · APK universal</li><li>Chamadas e Together em fase experimental</li><li>Nova instalação preserva o aplicativo anterior</li></ul><a class="button secondary" data-download="android" href="https://github.com/httpSanting/Bonfirely/releases/download/android-next-v0.5.1-alpha/Bonfirely-Mobile-0.5.1-alpha.apk">Baixar APK para Android</a><div class="download-meta"><a data-download="android-notes" href="https://github.com/httpSanting/Bonfirely/releases/tag/android-next-v0.5.1-alpha">Notas da Alpha</a><a data-download="android-checksums" href="https://github.com/httpSanting/Bonfirely/releases/download/android-next-v0.5.1-alpha/Bonfirely-Mobile-0.5.1-alpha-SHA256SUMS.txt">Conferir integridade</a></div></article>
+  </div><p class="download-help">A assinatura Android antiga não estava disponível. O Bonfirely Mobile usa uma nova identidade e pode ficar ao lado da instalação anterior. Entre novamente para acessar os dados da sua conta; rascunhos e downloads locais antigos não são transferidos automaticamente.</p><div class="download-status"><span class="status-dot" aria-hidden="true"></span><span id="release-status" role="status">Os links oficiais ficam disponíveis mesmo se a consulta de versões falhar.</span><button id="refresh-releases" type="button">Verificar versões</button></div></section>
+  <section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Antes de entrar.</h2><div><details><summary>O Bonfirely é gratuito?</summary><p>O aplicativo é gratuito e as versões oficiais ficam no GitHub. Não é preciso contratar um plano do Bonfirely para conversar.</p></details><details><summary>Preciso de Spotify Premium para ouvir junto?</summary><p>A opção YouTube Together usa o player oficial do YouTube. Não exige Spotify Premium; disponibilidade, anúncios e restrições de cada vídeo continuam valendo.</p></details><details><summary>As versões já têm todos os mesmos recursos?</summary><p>Ainda não. O Android é Alpha: salas fixadas em SFU e desafio MFA ainda não estão disponíveis. Chamadas, tela e Together entre aparelhos e redes diferentes continuam em validação.</p></details><details><summary>Como instalar com segurança?</summary><p>Baixe pelo botão oficial desta página e confira os hashes no GitHub. No Windows, o instalador ainda não tem assinatura comercial. No Android, confirme a instalação quando o sistema pedir. Nenhuma câmera ou microfone é ativado só por entrar na conta.</p></details></div></section>
+ </main><footer><a class="brand" href="#inicio"><img src="./icon.svg" width="28" height="28" alt="">Bonfirely</a><p>Um lugar para a sua turma.</p><a href="https://github.com/httpSanting/Bonfirely/releases" target="_blank" rel="noreferrer">Feito em comunidade · GitHub</a></footer>
+ <script src="./app.js" defer></script>
 </body></html>
